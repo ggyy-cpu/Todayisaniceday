@@ -29,45 +29,38 @@ showTheme(document.documentElement.dataset.theme);
 // Back button and bookmarks work.
 
 const sections = [...document.querySelectorAll("main section")];
-const lessonLinks = document.querySelectorAll("nav a");
-const lessonList = document.querySelector("nav details");
+const pager = document.querySelector(".pager");
 const previousLink = document.querySelector("#previous");
 const nextLink = document.querySelector("#next");
-const smallScreen = window.matchMedia("(max-width: 47.99rem)");
 const siteTitle = document.title;
 
 const headingOf = (section) => section.querySelector("h1, h2");
+
+// Lesson names come from the lesson list, which has them without numbers.
+const nameOf = (section) =>
+  document.querySelector(`.lesson-list a[href="#${section.id}"]`).textContent;
 
 function setPagerLink(link, label, section) {
   link.hidden = !section;
   if (section) {
     link.href = `#${section.id}`;
-    link.textContent = `${label}: ${headingOf(section).textContent}`;
+    link.textContent = `${label}: ${nameOf(section)}`;
   }
 }
 
 function showSection() {
-  // An empty or unknown address shows the first section.
+  // An empty or unknown address shows the first section, which is the welcome.
   const wanted = sections.findIndex((section) => `#${section.id}` === location.hash);
   const index = Math.max(wanted, 0);
-  const current = sections[index];
+  const isWelcome = index === 0;
 
-  sections.forEach((section) => { section.hidden = section !== current; });
+  sections.forEach((section, i) => { section.hidden = i !== index; });
 
-  lessonLinks.forEach((link) => {
-    if (link.hash === `#${current.id}`) {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-
-  setPagerLink(previousLink, "Previous", sections[index - 1]);
+  pager.hidden = isWelcome;
+  // Lesson 1 has no Previous link: "All lessons" already leads back to the welcome.
+  setPagerLink(previousLink, "Previous", index > 1 ? sections[index - 1] : undefined);
   setPagerLink(nextLink, "Next", sections[index + 1]);
-  document.title = index === 0 ? siteTitle : `${headingOf(current).textContent} | ${siteTitle}`;
-
-  // On phones, fold the lesson list away so the lesson is visible.
-  if (smallScreen.matches) lessonList.open = false;
+  document.title = isWelcome ? siteTitle : `${nameOf(sections[index])} | ${siteTitle}`;
 }
 
 window.addEventListener("hashchange", () => {
@@ -77,5 +70,4 @@ window.addEventListener("hashchange", () => {
   headingOf(sections.find((section) => !section.hidden)).focus({ preventScroll: true });
 });
 
-document.querySelector(".pager").hidden = false;
 showSection();

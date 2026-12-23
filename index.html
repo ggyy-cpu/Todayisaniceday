@@ -18,54 +18,58 @@
 </head>
 <body>
   <header>
-    <a class="site-name" href="#welcome">The Internet of Things</a>
-    <div class="theme-switch" role="group" aria-label="Theme">
-      <button type="button" data-set-theme="dragonball" aria-pressed="true">Dragon Ball</button>
-      <button type="button" data-set-theme="naruto" aria-pressed="false">Naruto</button>
+    <div class="header-inner">
+      <a class="site-name" href="#welcome">IoT Chapter 1</a>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dragonball" aria-pressed="true">Dragon Ball</button>
+        <button type="button" data-set-theme="naruto" aria-pressed="false">Naruto</button>
+      </div>
     </div>
   </header>
 
-  <div class="layout">
-    <nav aria-label="Lessons">
-      <details open>
-        <summary>All lessons</summary>
-        <ol>
-          <li><a href="#what-is-iot">What is IoT?</a></li>
-          <li><a href="#things">What makes a “Thing”?</a></li>
-          <li><a href="#layers">The four layers</a></li>
-          <li><a href="#closed-loops">Closed loop control</a></li>
-          <li><a href="#sensors">Sensors</a></li>
-          <li><a href="#actuators">Actuators</a></li>
-          <li><a href="#controllers">Controllers</a></li>
-          <li><a href="#sensor-nodes">Sensor nodes</a></li>
-          <li><a href="#sensor-node-drawbacks">When every node is online</a></li>
-          <li><a href="#gateways">Adding a gateway</a></li>
-          <li><a href="#gateway-benefits">Why a gateway helps</a></li>
-          <li><a href="#rest-api">REST API</a></li>
-          <li><a href="#coap-mqtt">CoAP and MQTT</a></li>
-        </ol>
-      </details>
-    </nav>
+  <!-- script.js shows one section at a time. Without JavaScript, they all show in order. -->
+  <main>
+    <!-- Slides 1-2 -->
+    <section id="welcome">
+      <h1 tabindex="-1">The Internet of Things</h1>
+      <div class="welcome-panels">
+        <div class="panel">
+          <p>This mini-course covers Chapter 1 of EC53203FP in 13 short lessons. You will learn:</p>
+          <ul>
+            <li>what the Internet of Things (IoT) is</li>
+            <li>how an IoT system is arranged</li>
+            <li>how sensors, actuators and controllers work together in a closed loop</li>
+            <li>how controllers act as sensor nodes and gateways</li>
+            <li>how devices send data using REST APIs and IoT protocols</li>
+          </ul>
+          <p>Work through the lessons in order, or choose any one from the list.</p>
+          <a class="button button-main" href="#what-is-iot">Start lesson 1</a>
+        </div>
+        <nav class="panel" aria-label="Lessons">
+          <h2>Pick a lesson</h2>
+          <ol class="lesson-list">
+            <li><a href="#what-is-iot">What is IoT?</a></li>
+            <li><a href="#things">What makes a “Thing”?</a></li>
+            <li><a href="#layers">The four layers</a></li>
+            <li><a href="#closed-loops">Closed loop control</a></li>
+            <li><a href="#sensors">Sensors</a></li>
+            <li><a href="#actuators">Actuators</a></li>
+            <li><a href="#controllers">Controllers</a></li>
+            <li><a href="#sensor-nodes">Sensor nodes</a></li>
+            <li><a href="#sensor-node-drawbacks">When every node is online</a></li>
+            <li><a href="#gateways">Adding a gateway</a></li>
+            <li><a href="#gateway-benefits">Why a gateway helps</a></li>
+            <li><a href="#rest-api">REST API</a></li>
+            <li><a href="#coap-mqtt">CoAP and MQTT</a></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
 
-    <!-- script.js shows one section at a time. Without JavaScript, they all show in order. -->
-    <main>
-      <!-- Slides 1-2 -->
-      <section id="welcome">
-        <h1 tabindex="-1">The Internet of Things</h1>
-        <p>This mini-course covers Chapter 1 of EC53203FP in 13 short lessons. You will learn:</p>
-        <ul>
-          <li>what the Internet of Things (IoT) is</li>
-          <li>how an IoT system is arranged</li>
-          <li>how sensors, actuators and controllers work together in a closed loop</li>
-          <li>how controllers act as sensor nodes and gateways</li>
-          <li>how devices send data using REST APIs and IoT protocols</li>
-        </ul>
-        <p>Work through the lessons in order, or choose any one from the list.</p>
-      </section>
-
-      <!-- Slide 3 -->
-      <section id="what-is-iot">
-        <h2 tabindex="-1">What is IoT?</h2>
+    <!-- Slide 3 -->
+    <section id="what-is-iot">
+      <h2 class="lesson-title" tabindex="-1">1. What is IoT?</h2>
+      <div class="panel">
         <p>The <strong>Internet of Things (IoT)</strong> is an ecosystem of physical objects, called Things, that are connected to the internet and can be monitored from a remote location. An ecosystem here means a group of parts that work together.</p>
         <p>These objects can interact, collect data and exchange it without human intervention. In a connected home, for example:</p>
         <ul>
@@ -73,22 +77,26 @@
           <li>the washing machine tells you when the washing is done</li>
           <li>your phone tells the heating to stay off until 6:30 pm</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 4 -->
-      <section id="things">
-        <h2 tabindex="-1">What makes a “Thing”?</h2>
+    <!-- Slide 4 -->
+    <section id="things">
+      <h2 class="lesson-title" tabindex="-1">2. What makes a “Thing”?</h2>
+      <div class="panel">
         <p>In IoT, a <strong>Thing</strong> is a physical object that:</p>
         <ul>
           <li>is embedded with (has built into it) sensors, software and similar technology</li>
           <li>can connect to other devices and systems over the internet and exchange data with them</li>
         </ul>
         <p>An ordinary fridge only keeps food cold. A smart fridge can also show you what is inside it on your phone while you are at the shop. That makes it a Thing.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 5 -->
-      <section id="layers">
-        <h2 tabindex="-1">The four layers</h2>
+    <!-- Slide 5 -->
+    <section id="layers">
+      <h2 class="lesson-title" tabindex="-1">3. The four layers</h2>
+      <div class="panel">
         <p><strong>IoT topology</strong> is the way the parts of an IoT system are arranged and connected. It has four layers. From top to bottom:</p>
         <ol>
           <li><strong>Cloud layer:</strong> stores and processes data, and turns it into charts and other visuals. It consists of very powerful computers and servers in data centres.</li>
@@ -97,25 +105,32 @@
           <li><strong>Device layer:</strong> the lowest layer, where the system meets people. It consists of sensors, actuators and the devices we interact with.</li>
         </ol>
         <p>Information moves both ways. A temperature reading travels up from a device to the cloud, and an instruction to turn on a fan travels back down.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 6 -->
-      <section id="closed-loops">
-        <h2 tabindex="-1">Closed loop control</h2>
+    <!-- Slide 6 -->
+    <section id="closed-loops">
+      <h2 class="lesson-title" tabindex="-1">4. Closed loop control</h2>
+      <div class="panel">
         <p>Most devices rely on three kinds of parts: <strong>sensors</strong> that measure, <strong>controllers</strong> that decide and <strong>actuators</strong> that act. In a <strong>closed loop control system</strong>, the result of each action is measured and fed back to the controller, so the system can correct itself.</p>
         <p>Take an air conditioner set to 24 °C in a room that is 29 °C:</p>
-        <ol>
-          <li>The sensor detects a physical property, here the room temperature.</li>
-          <li>It sends this reading to the controller.</li>
-          <li>The controller compares the reading with the target, called the <strong>reference</strong>. The gap between them is the <strong>error</strong>, here 5 °C.</li>
-          <li>The controller signals the actuator, the cooling unit, to change the conditions.</li>
-          <li>The process repeats, so cooling stops once the room reaches 24 °C.</li>
+        <ol class="loop">
+          <li class="loop-sensor"><h3>Sensor</h3><p>Detects a physical property, here the room temperature.</p><p><strong>Sends: 29 °C</strong></p></li>
+          <li class="loop-controller"><h3>Controller</h3><p>Compares the reading with the target, called the <strong>reference</strong>.</p><p><strong>Error: 5 °C too warm</strong></p></li>
+          <li class="loop-actuator"><h3>Actuator</h3><p>Runs the cooling unit to change the conditions.</p><p><strong>Output: cooler air</strong></p></li>
         </ol>
-      </section>
+        <p class="loop-repeat">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg>
+          The process repeats, so cooling stops once the room reaches 24 °C.
+        </p>
+        <p>The <strong>error</strong> is the gap between the reading and the reference.</p>
+      </div>
+    </section>
 
-      <!-- Slide 7 -->
-      <section id="sensors">
-        <h2 tabindex="-1">Sensors</h2>
+    <!-- Slide 7 -->
+    <section id="sensors">
+      <h2 class="lesson-title" tabindex="-1">5. Sensors</h2>
+      <div class="panel">
         <p>A <strong>sensor</strong> measures a physical property by detecting some type of information from the physical world. Common examples measure distance, soil moisture, or temperature and humidity.</p>
         <p>Sensors usually send what they measure to the controller in one of three ways:</p>
         <ul>
@@ -124,11 +139,13 @@
           <li><strong>Serial communication</strong> sends groups of logic 1s and 0s one after another to form data. A start bit and a stop bit mark where each group begins and ends.</li>
         </ul>
         <p>The speed of serial communication is its <strong>baud rate</strong>. At 9600 bits per second (bps), each bit lasts 1/9600 of a second.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 8 -->
-      <section id="actuators">
-        <h2 tabindex="-1">Actuators</h2>
+    <!-- Slide 8 -->
+    <section id="actuators">
+      <h2 class="lesson-title" tabindex="-1">6. Actuators</h2>
+      <div class="panel">
         <p>An <strong>actuator</strong> does the opposite job to a sensor: it turns an electrical signal into physical output. It receives a signal from the controller and performs a set action based on that signal.</p>
         <p>For example:</p>
         <ul>
@@ -136,11 +153,13 @@
           <li>an <strong>RGB light</strong> mixes red, green and blue to glow in different colours</li>
           <li>a <strong>speaker</strong> connected to an MP3 player module makes sound</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 9 -->
-      <section id="controllers">
-        <h2 tabindex="-1">Controllers</h2>
+    <!-- Slide 9 -->
+    <section id="controllers">
+      <h2 class="lesson-title" tabindex="-1">7. Controllers</h2>
+      <div class="panel">
         <p>A <strong>controller</strong> sits between the sensors and the rest of the system. It collects data from sensors and provides the network or internet connection. As you saw in the closed loop lesson, it also decides what the actuators should do.</p>
         <p>Different controllers suit different jobs:</p>
         <ul>
@@ -148,30 +167,36 @@
           <li>an <strong>Arduino</strong> is a small microcontroller board, a simple computer that runs one program</li>
           <li>a <strong>Raspberry Pi</strong> is a full computer on a single small board</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 10 -->
-      <section id="sensor-nodes">
-        <h2 tabindex="-1">Sensor nodes</h2>
+    <!-- Slide 10 -->
+    <section id="sensor-nodes">
+      <h2 class="lesson-title" tabindex="-1">8. Sensor nodes</h2>
+      <div class="panel">
         <p>A controller working as a <strong>sensor node</strong> collects data from sensors and controls actuators without human intervention.</p>
         <p>Add a Wi-Fi module and the node can also send data to the cloud and receive data from it. For example, an Arduino can be connected to a small Wi-Fi module called the ESP8266.</p>
         <p>In the simplest setup with several nodes, each one connects directly to the same Wi-Fi router, and the router connects them all to the internet.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 11 -->
-      <section id="sensor-node-drawbacks">
-        <h2 tabindex="-1">When every node is online</h2>
+    <!-- Slide 11 -->
+    <section id="sensor-node-drawbacks">
+      <h2 class="lesson-title" tabindex="-1">9. When every node is online</h2>
+      <div class="panel">
         <p>Connecting every sensor node directly to the internet is simple, but it causes problems as a project grows:</p>
         <ul>
           <li><strong>A burden on the wireless network:</strong> too many nodes on a single router may overload it and cause connection problems.</li>
           <li><strong>Higher project costs:</strong> every node needs its own Wi-Fi module, which adds to the price.</li>
           <li><strong>Shorter battery life:</strong> staying connected to Wi-Fi uses a lot of power.</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 12 -->
-      <section id="gateways">
-        <h2 tabindex="-1">Adding a gateway</h2>
+    <!-- Slide 12 -->
+    <section id="gateways">
+      <h2 class="lesson-title" tabindex="-1">10. Adding a gateway</h2>
+      <div class="panel">
         <p>More complex projects solve these problems with a <strong>gateway</strong>: a controller that stands between the sensor nodes and the internet.</p>
         <p>Data takes this route:</p>
         <ol>
@@ -179,41 +204,48 @@
           <li>The gateway, for example a Raspberry Pi with a Zigbee module plugged in by USB, receives data from all the nodes.</li>
           <li>The gateway passes the data to the Wi-Fi router, which connects to the internet.</li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 13 -->
-      <section id="gateway-benefits">
-        <h2 tabindex="-1">Why a gateway helps</h2>
+    <!-- Slide 13 -->
+    <section id="gateway-benefits">
+      <h2 class="lesson-title" tabindex="-1">11. Why a gateway helps</h2>
+      <div class="panel">
         <p>A gateway answers each drawback of putting every node online:</p>
         <ul>
           <li><strong>Less load on the network:</strong> the gateway is the only device connected to the wireless router.</li>
           <li><strong>Lower cost:</strong> the sensor nodes no longer each need their own Wi-Fi connection.</li>
           <li><strong>Longer battery life:</strong> local wireless modules designed for IoT, such as Zigbee, use very little power.</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 14 -->
-      <section id="rest-api">
-        <h2 tabindex="-1">REST API</h2>
+    <!-- Slide 14 -->
+    <section id="rest-api">
+      <h2 class="lesson-title" tabindex="-1">12. REST API</h2>
+      <div class="panel">
         <p>An <strong>application program interface (API)</strong> is a set of routines and software tools that helps programs communicate with each other. A routine is a ready-made piece of code that does one job.</p>
         <p><strong>Representational State Transfer (REST)</strong> is a type of API designed to make it easier for programs to interact over the internet. Services built this way are called RESTful web services.</p>
         <p>For example, when you check a sensor reading on your phone, the app (the <strong>client</strong>) sends a request through the REST API to a <strong>server</strong>. The server’s reply comes back the same way.</p>
-      </section>
+      </div>
+    </section>
 
-      <!-- Slide 15 -->
-      <section id="coap-mqtt">
-        <h2 tabindex="-1">CoAP and MQTT</h2>
+    <!-- Slide 15 -->
+    <section id="coap-mqtt">
+      <h2 class="lesson-title" tabindex="-1">13. CoAP and MQTT</h2>
+      <div class="panel">
         <p>IoT devices need a protocol to send their data to a web or cloud service. This lesson compares two, and both work in the application layer, the part of a network that programs use directly.</p>
         <p><strong>Constrained Application Protocol (CoAP)</strong> is made for devices with limited resources, such as little memory or a slow processor. It sends data to the cloud in the style of a REST API.</p>
         <p><strong>Message Queuing Telemetry Transport (MQTT)</strong> is a lightweight protocol for low bandwidth conditions, such as poor Wi-Fi. It uses a <strong>publish-subscribe</strong> method: devices publish messages to a central <strong>message broker</strong>, which passes them on to everyone who has subscribed.</p>
         <p>In short, think of CoAP when the device is limited, and MQTT when the connection is.</p>
-      </section>
+      </div>
+    </section>
 
-      <p class="pager" hidden>
-        <a id="previous" href="#welcome">Previous</a>
-        <a id="next" href="#what-is-iot">Next</a>
-      </p>
-    </main>
-  </div>
+    <nav class="pager" aria-label="Move between lessons" hidden>
+      <a class="button" id="previous" href="#welcome">Previous</a>
+      <a class="button" href="#welcome">All lessons</a>
+      <a class="button button-main" id="next" href="#what-is-iot">Next</a>
+    </nav>
+  </main>
 </body>
 </html>
