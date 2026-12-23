@@ -71,3 +71,103 @@ window.addEventListener("hashchange", () => {
 });
 
 showSection();
+
+// ---------- Quizzes ----------
+// The questions are in quizzes.js. Each lesson gets a quiz panel that shows one
+// question at a time. Nothing is saved, so reloading the page starts afresh.
+
+// Makes an element, for example make("p", "quiz-count", "Question 1 of 3").
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function addQuiz(section, questions) {
+  const panel = make("div", "panel quiz");
+  const count = make("p", "quiz-count");
+  const question = make("p", "quiz-question");
+  const answerList = make("div", "quiz-answers");
+  const feedback = make("p", "quiz-feedback");
+  const nextButton = make("button", "button button-main");
+
+  question.id = `${section.id}-question`;
+  question.tabIndex = -1; // Lets the script move focus here.
+  answerList.setAttribute("role", "group");
+  answerList.setAttribute("aria-labelledby", question.id);
+  feedback.setAttribute("role", "status"); // Screen readers read this out when it changes.
+  nextButton.type = "button";
+
+  panel.append(make("h3", "", "Quick quiz"), count, question, answerList, feedback, nextButton);
+  section.append(panel);
+
+  let number;     // Which question is showing, counting from 0
+  let firstTries; // How many were right on the first try
+
+  function showQuestion() {
+    const current = questions[number];
+    let tries = 0;
+
+    count.textContent = `Question ${number + 1} of ${questions.length}`;
+    question.textContent = current.question;
+    feedback.textContent = "";
+    nextButton.hidden = true;
+
+    const buttons = current.answers.map((answer) => {
+      const button = make("button", "quiz-answer", answer.text);
+      button.type = "button";
+
+      button.addEventListener("click", () => {
+        // An answered button stays focusable, but choosing it again does nothing.
+        if (button.getAttribute("aria-disabled") === "true") return;
+        tries += 1;
+
+        if (answer.correct) {
+          if (tries === 1) firstTries += 1;
+          button.classList.add("is-right");
+          buttons.forEach((other) => other.setAttribute("aria-disabled", "true"));
+          feedback.textContent = `Correct! ${answer.feedback}`;
+          nextButton.textContent = number + 1 < questions.length ? "Next question" : "See your result";
+          nextButton.hidden = false;
+        } else {
+          button.classList.add("is-wrong");
+          button.setAttribute("aria-disabled", "true");
+          feedback.textContent = `Not quite. ${answer.feedback} Try another answer.`;
+        }
+      });
+
+      return button;
+    });
+
+    answerList.replaceChildren(...buttons);
+  }
+
+  function showResult() {
+    count.textContent = "Quiz finished";
+    question.textContent = `You got ${firstTries} of ${questions.length} right on the first try.`;
+    feedback.textContent = "";
+    answerList.replaceChildren();
+    nextButton.textContent = "Try the quiz again";
+  }
+
+  function start() {
+    number = 0;
+    firstTries = 0;
+    showQuestion();
+  }
+
+  nextButton.addEventListener("click", () => {
+    number += 1;
+    if (number < questions.length) showQuestion();
+    else if (number === questions.length) showResult();
+    else start();
+    question.focus();
+  });
+
+  start();
+}
+
+sections.forEach((section) => {
+  if (quizzes[section.id]) addQuiz(section, quizzes[section.id]);
+});

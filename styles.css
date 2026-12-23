@@ -18,6 +18,8 @@
   --sensor: #bfe3ff;
   --controller: #ffd98a;
   --actuator: #ffc0ae;
+  --right: #b9ecc0;
+  --wrong: #ffd0c6;
 }
 
 [data-theme="naruto"] {
@@ -30,6 +32,8 @@
   --sensor: #cfe8b8;
   --controller: #ffd2a1;
   --actuator: #f4bfa8;
+  --right: #bfe6b0;
+  --wrong: #f9cdbd;
 }
 
 /* ---------- Basics ---------- */
@@ -216,6 +220,45 @@ h1 { font-size: clamp(2.375rem, 5vw, 4.5rem); }
   line-height: 1.4;
 }
 .loop-repeat svg { flex: none; }
+
+/* ---------- Quiz ---------- */
+
+.quiz { margin-top: 1.75rem; }
+.quiz h3 { margin-bottom: .25rem; font-size: 1.5rem; line-height: 1.2; }
+.quiz-count { margin: 0; }
+.quiz-question { margin: .9rem 0 1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+.quiz-question:focus { outline: none; box-shadow: none; } /* Focused by script.js */
+
+.quiz-answers { display: grid; gap: .65rem; }
+.quiz-answer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.25rem;
+  padding: .6rem 1rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+.quiz-answer:not([aria-disabled]):hover { background: var(--pop); }
+.quiz-answer[aria-disabled] { cursor: default; }
+
+/* A tick or cross as well as a colour, so the result never depends on colour alone */
+.quiz-answer.is-right { background: var(--right); }
+.quiz-answer.is-wrong { background: var(--wrong); }
+.quiz-answer.is-right::after { content: "✓" / ""; font-size: 1.5rem; line-height: 1; }
+.quiz-answer.is-wrong::after { content: "✕" / ""; font-size: 1.25rem; line-height: 1; }
+
+.quiz-feedback { margin: 0; font-weight: 700; line-height: 1.5; }
+.quiz-feedback:not(:empty) { margin-top: 1rem; }
+.quiz .button { margin-top: 1rem; font-size: 1.125rem; cursor: pointer; }
 
 /* ---------- Previous, All lessons, Next ---------- */
 
