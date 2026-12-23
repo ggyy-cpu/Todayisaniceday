@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dragonball">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Internet of Things: EC53203FP Chapter 1</title>
+  <meta name="description" content="A three-lesson mini-course on the foundations of the Internet of Things.">
+  <!-- Apply the saved theme before the page is drawn, so it doesn't flash the wrong colours. -->
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "naruto") {
+        document.documentElement.dataset.theme = "naruto";
+      }
+    } catch (e) { /* Storage is blocked: keep the default theme. */ }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to the lessons</a>
+
+  <header class="top-menu">
+    <div class="top-menu-inner">
+      <a class="site-name" href="#top">IoT Chapter 1</a>
+
+      <nav class="lesson-links" aria-label="Lessons">
+        <a href="#lesson-1">1. What is IoT?</a>
+        <a href="#lesson-2">2. Layers</a>
+        <a href="#lesson-3">3. Loops</a>
+      </nav>
+
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-set-theme="dragonball" aria-pressed="true">Dragon Ball</button>
+        <button type="button" data-set-theme="naruto" aria-pressed="false">Naruto</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="welcome">
+      <div class="wrap">
+        <h1>The Internet of Things</h1>
+        <p class="lead">Three short lessons on how everyday objects sense the world, talk to each other and act on their own. Based on Chapter 1 of EC53203FP.</p>
+        <h2>By the end, you will be able to</h2>
+        <ol class="goals">
+          <li>Define IoT and say what makes an object a “Thing”.</li>
+          <li>Name the four layers of an IoT system and what each one does.</li>
+          <li>Explain how sensors, controllers and actuators work together in a closed loop.</li>
+        </ol>
+        <a class="button" href="#lesson-1">Start lesson 1</a>
+      </div>
+    </section>
+
+    <!-- Lesson 1: slides 3-4 -->
+    <section class="lesson" id="lesson-1" aria-labelledby="lesson-1-title">
+      <div class="wrap lesson-grid">
+        <div class="lesson-head">
+          <h2 id="lesson-1-title"><span class="lesson-number">1</span> What is IoT?</h2>
+          <p><strong>Goal:</strong> define IoT and recognise a “Thing” when you see one.</p>
+        </div>
+
+        <div class="lesson-body">
+          <p>The <strong>Internet of Things (IoT)</strong> is an ecosystem of physical objects that are connected to the internet and can be monitored from a remote location.</p>
+          <p>These objects can interact, collect data and exchange it <strong>without human intervention</strong>. Nobody has to stand next to the washing machine to find out that it has finished.</p>
+
+          <figure>
+            <svg class="diagram" viewBox="0 0 360 236" role="img" aria-labelledby="d1-title">
+              <title id="d1-title">A fridge, toaster and washing machine send messages to a phone. The phone sends instructions to a heater, coffee maker and TV.</title>
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path class="arrow-head" d="M0 0 10 5 0 10z"/>
+                </marker>
+              </defs>
+              <text class="d-label" x="61" y="16" text-anchor="middle">Things report</text>
+              <text class="d-label" x="299" y="16" text-anchor="middle">Things respond</text>
+
+              <g class="box-sensor">
+                <rect x="2" y="30" width="118" height="54" rx="6"/>
+                <rect x="2" y="104" width="118" height="54" rx="6"/>
+                <rect x="2" y="178" width="118" height="54" rx="6"/>
+                <g text-anchor="middle">
+                  <text class="d-name" x="61" y="53">Fridge</text><text x="61" y="71">“Out of milk”</text>
+                  <text class="d-name" x="61" y="127">Toaster</text><text x="61" y="145">“Toast is ready”</text>
+                  <text class="d-name" x="61" y="201">Washer</text><text x="61" y="219">“All washed”</text>
+                </g>
+              </g>
+
+              <g class="box-actuator">
+                <rect x="240" y="30" width="118" height="54" rx="6"/>
+                <rect x="240" y="104" width="118" height="54" rx="6"/>
+                <rect x="240" y="178" width="118" height="54" rx="6"/>
+                <g text-anchor="middle">
+                  <text class="d-name" x="299" y="53">Heater</text><text x="299" y="71">“Off until 6:30”</text>
+                  <text class="d-name" x="299" y="127">Coffee maker</text><text x="299" y="145">“Make more”</text>
+                  <text class="d-name" x="299" y="201">TV</text><text x="299" y="219">“Record at 3:15”</text>
+                </g>
+              </g>
+
+              <g class="box-controller">
+                <rect x="153" y="82" width="54" height="98" rx="9"/>
+                <text class="d-name" x="180" y="136" text-anchor="middle">Phone</text>
+              </g>
+
+              <g class="line">
+                <path d="M122 57 150 100" marker-end="url(#arrow)"/>
+                <path d="M122 131H150" marker-end="url(#arrow)"/>
+                <path d="M122 205 150 162" marker-end="url(#arrow)"/>
+                <path d="M210 100 238 57" marker-end="url(#arrow)"/>
+                <path d="M210 131H238" marker-end="url(#arrow)"/>
+                <path d="M210 162 238 205" marker-end="url(#arrow)"/>
+              </g>
+            </svg>
+            <figcaption>A connected home. Some objects report what is happening, others carry out instructions.</figcaption>
+          </figure>
+
+          <h3>What makes an object a “Thing”?</h3>
+          <p>A Thing is a physical object that is:</p>
+          <ul>
+            <li><strong>Embedded</strong> with sensors, software and similar technology.</li>
+            <li><strong>Able to connect and exchange data</strong> with other devices and systems over the internet.</li>
+          </ul>
+          <p>An ordinary fridge only keeps food cold. A smart fridge can look inside itself and show you what is there on your phone while you are at the shop. That makes it a Thing.</p>
+
+          <h3>Key terms</h3>
+          <dl class="terms">
+            <div><dt>Ecosystem</dt><dd>A group of parts that work together and depend on each other.</dd></div>
+            <div><dt>Embedded</dt><dd>Built into the object, not plugged in as a separate gadget.</dd></div>
+            <div><dt>Remote monitoring</dt><dd>Checking on something from a different place.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lesson 2: slide 5 -->
+    <section class="lesson" id="lesson-2" aria-labelledby="lesson-2-title">
+      <div class="wrap lesson-grid">
+        <div class="lesson-head">
+          <h2 id="lesson-2-title"><span class="lesson-number">2</span> The four layers</h2>
+          <p><strong>Goal:</strong> name each layer, what it does and what it is made of.</p>
+        </div>
+
+        <div class="lesson-body">
+          <p><strong>IoT topology</strong> describes how the parts of an IoT system are arranged and connected. It has four layers. The device layer is the lowest, closest to people, and the cloud layer is at the top.</p>
+
+          <figure>
+            <ol class="layers">
+              <li>
+                <h3>Cloud layer</h3>
+                <p>Provides cloud storage, processing and visualisation.</p>
+                <p class="made-of"><strong>Made of:</strong> very powerful computers and servers in data centres</p>
+              </li>
+              <li>
+                <h3>Network layer</h3>
+                <p>Provides internet connectivity to the edge layer.</p>
+                <p class="made-of"><strong>Made of:</strong> switches, routers and other networking equipment</p>
+              </li>
+              <li>
+                <h3>Edge or fog layer</h3>
+                <p>Exchanges information with the device layer.</p>
+                <p class="made-of"><strong>Made of:</strong> controllers (also called nodes) and gateways</p>
+              </li>
+              <li>
+                <h3>Device layer</h3>
+                <p>Interacts with people and the physical world.</p>
+                <p class="made-of"><strong>Made of:</strong> sensors, actuators and devices</p>
+              </li>
+            </ol>
+            <figcaption>Information travels both ways between neighbouring layers.</figcaption>
+          </figure>
+
+          <h3>Follow one reading to the top</h3>
+          <p>Imagine checking your bedroom temperature from school:</p>
+          <ol>
+            <li><strong>Device:</strong> a sensor in the bedroom measures 29 °C.</li>
+            <li><strong>Edge or fog:</strong> a controller collects the reading.</li>
+            <li><strong>Network:</strong> your router passes it on to the internet.</li>
+            <li><strong>Cloud:</strong> a server stores it and draws the chart you see on your phone.</li>
+          </ol>
+          <p>If you then tap “turn on the fan”, the instruction makes the same journey in reverse.</p>
+
+          <h3>Key terms</h3>
+          <dl class="terms">
+            <div><dt>Topology</dt><dd>The way the parts of a network are arranged and linked.</dd></div>
+            <div><dt>Visualisation</dt><dd>Turning data into charts or pictures that are easy to read.</dd></div>
+            <div><dt>Router</dt><dd>A device that passes data between networks, such as your home and the internet.</dd></div>
+            <div><dt>Gateway</dt><dd>A controller that links a group of devices to the wider network.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lesson 3: slides 6-9 -->
+    <section class="lesson" id="lesson-3" aria-labelledby="lesson-3-title">
+      <div class="wrap lesson-grid">
+        <div class="lesson-head">
+          <h2 id="lesson-3-title"><span class="lesson-number">3</span> Sensors, controllers and actuators</h2>
+          <p><strong>Goal:</strong> tell the three parts apart and trace how they work in a closed loop.</p>
+        </div>
+
+        <div class="lesson-body">
+          <p>Most devices use three kinds of parts to do their job. One senses, one decides and one acts.</p>
+
+          <div class="parts">
+            <div class="part part-sensor">
+              <h3>Sensor</h3>
+              <p>Measures a <strong>physical property</strong> by detecting information from the physical world.</p>
+              <p><strong>Examples:</strong> distance, soil moisture and temperature sensors</p>
+            </div>
+            <div class="part part-controller">
+              <h3>Controller</h3>
+              <p><strong>Collects data</strong> from sensors, decides what to do and signals the actuators. It also provides network or internet connectivity.</p>
+              <p><strong>Examples:</strong> Arduino, Raspberry Pi</p>
+            </div>
+            <div class="part part-actuator">
+              <h3>Actuator</h3>
+              <p>Turns an <strong>electrical signal</strong> from the controller into <strong>physical output</strong>.</p>
+              <p><strong>Examples:</strong> relay, RGB light, speaker</p>
+            </div>
+          </div>
+
+          <h3>How sensors send information</h3>
+          <p>Sensors usually send information to the controller in one of three ways.</p>
+
+          <div class="signals">
+            <figure>
+              <svg class="diagram" viewBox="0 0 360 96" role="img" aria-label="A smooth wave that rises and falls through many different heights.">
+                <path class="wave" d="M10 72C28 8 44 8 60 50S84 74 98 40 122 14 138 56 166 76 184 34 214 10 232 46 256 82 276 50 306 12 322 34 340 58 350 44"/>
+              </svg>
+              <figcaption><strong>Analogue:</strong> varies continuously, so it can take any value in its range.</figcaption>
+            </figure>
+            <figure>
+              <svg class="diagram" viewBox="0 0 360 96" role="img" aria-label="A line that jumps between two levels, logic 1 at the top and logic 0 at the bottom.">
+                <text x="4" y="29">Logic 1</text><text x="4" y="77">Logic 0</text>
+                <path class="wave" d="M58 72H94V24H150V72H186V24H208V72H252V24H316V72H350"/>
+              </svg>
+              <figcaption><strong>Digital:</strong> only two values, logic 1 or logic 0.</figcaption>
+            </figure>
+            <figure>
+              <svg class="diagram" viewBox="0 0 360 96" role="img" aria-label="A start bit at logic 0, then the data bits 1 0 0 1 1 0 1 1, then a stop bit at logic 1.">
+                <path class="grid-line" d="M30 12V74M60 12V74M90 12V74M120 12V74M150 12V74M180 12V74M210 12V74M240 12V74M270 12V74M300 12V74M330 12V74"/>
+                <path class="wave" d="M10 20H30V66H60V20H90V66H150V20H210V66H240V20H350"/>
+                <g text-anchor="middle">
+                  <text x="45" y="90">start</text>
+                  <text x="75" y="90">1</text><text x="105" y="90">0</text><text x="135" y="90">0</text><text x="165" y="90">1</text>
+                  <text x="195" y="90">1</text><text x="225" y="90">0</text><text x="255" y="90">1</text><text x="285" y="90">1</text>
+                  <text x="315" y="90">stop</text>
+                </g>
+              </svg>
+              <figcaption><strong>Serial:</strong> groups of logic 1s and 0s sent one after another to form data. At a baud rate of 9600 bps, each bit lasts 1/9600 of a second.</figcaption>
+            </figure>
+          </div>
+
+          <h3>Putting it together: the closed loop</h3>
+          <p>In a <strong>closed loop control system</strong>, the result of each action is measured and fed back to the controller. That feedback lets the system correct itself.</p>
+
+          <figure>
+            <svg class="diagram diagram-wide" viewBox="0 0 360 212" role="img" aria-labelledby="d3-title">
+              <title id="d3-title">Closed loop. The reference is compared with the measured output to give the error. The error goes to the controller, which sends a control signal to the actuator. The actuator's output is measured by the sensor, and the measurement returns to the comparison.</title>
+              <g class="line">
+                <path d="M46 8V54" marker-end="url(#arrow)"/>
+                <path d="M62 71H104" marker-end="url(#arrow)"/>
+                <path d="M200 71H256" marker-end="url(#arrow)"/>
+                <path d="M306 94V171H204" marker-end="url(#arrow)"/>
+                <path d="M106 171H46V88" marker-end="url(#arrow)"/>
+                <circle cx="46" cy="71" r="14"/>
+                <path d="M36 61 56 81M56 61 36 81"/>
+              </g>
+              <text x="56" y="20">Reference (the target)</text>
+              <text x="83" y="60" text-anchor="middle">Error</text>
+              <text x="229" y="60" text-anchor="middle">Control</text>
+              <text x="298" y="130" text-anchor="end">Output</text>
+              <text x="56" y="130">Measured output</text>
+              <g class="box-controller"><rect x="106" y="48" width="94" height="46" rx="6"/><text class="d-name" x="153" y="76" text-anchor="middle">Controller</text></g>
+              <g class="box-actuator"><rect x="258" y="48" width="94" height="46" rx="6"/><text class="d-name" x="305" y="76" text-anchor="middle">Actuator</text></g>
+              <g class="box-sensor"><rect x="106" y="148" width="94" height="46" rx="6"/><text class="d-name" x="153" y="176" text-anchor="middle">Sensor</text></g>
+            </svg>
+            <figcaption>The error is the gap between what you want and what the sensor measures.</figcaption>
+          </figure>
+
+          <p>Take an air conditioner set to 24 °C in a room that is 29 °C:</p>
+          <ol>
+            <li>The <strong>sensor</strong> detects the room temperature, 29 °C.</li>
+            <li>It <strong>sends</strong> this reading to the controller.</li>
+            <li>The <strong>controller</strong> processes it and finds the room is 5 °C too warm.</li>
+            <li>It switches on the <strong>actuator</strong>, the cooling unit, to change the conditions.</li>
+            <li>The process <strong>repeats</strong>, so cooling stops once the room reaches 24 °C.</li>
+          </ol>
+
+          <h3>Key terms</h3>
+          <dl class="terms">
+            <div><dt>Physical property</dt><dd>Something measurable in the real world, such as temperature, distance or light.</dd></div>
+            <div><dt>Relay</dt><dd>A switch operated by an electrical signal, often used to turn larger devices on and off.</dd></div>
+            <div><dt>Baud rate</dt><dd>How fast serial data is sent. Here, 9600 means 9600 bits per second (bps).</dd></div>
+            <div><dt>Feedback</dt><dd>Using the measured result to decide the next action.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap-up" aria-labelledby="wrap-up-title">
+      <div class="wrap">
+        <h2 id="wrap-up-title">Recap</h2>
+        <ul>
+          <li><strong>IoT</strong> connects physical objects to the internet so they can share data without human intervention.</li>
+          <li><strong>Four layers</strong> carry that data: device, edge or fog, network and cloud.</li>
+          <li><strong>Sensors</strong> measure, <strong>controllers</strong> decide and <strong>actuators</strong> act. In a closed loop, they keep repeating to stay on target.</li>
+        </ul>
+        <a class="button" href="#top">Back to the top</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

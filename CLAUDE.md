@@ -7,9 +7,12 @@
 
 ## Project Structure
 
-Nearly empty for now. Update this list as files are added.
+All files are at the top level. Update this list as files are added.
 
-- `CLAUDE.md`: these instructions, at the top level
+- `index.html`: the page and all lesson content
+- `styles.css`: layout, and the colours of both themes (at the top of the file)
+- `script.js`: theme switch and menu highlighting
+- `CLAUDE.md`: these instructions
 
 ## Key Requirements
 
