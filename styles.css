@@ -1,314 +1,91 @@
-/* ---------- Themes: every colour on the site is set here ---------- */
+/* Plain styling for now. The full design comes in a later phase. */
 
+/* Theme colours */
 :root,
 [data-theme="dragonball"] {
   color-scheme: light;
-  --page: #f3f8fd;
-  --surface: #ffffff;
+  --page: #ffffff;
   --text: #14264a;
-  --muted: #465a80;
   --line: #b9cbe2;
   --link: #1a4fb0;
-  --banner: #ff9222;
-  --banner-text: #14264a;
-  --button: #14264a;
-  --button-text: #ffffff;
-  --number: #ff9222;
-  --number-text: #14264a;
-  --sensor: #cfe4ff;
-  --controller: #ffd9ac;
-  --actuator: #ffe98a;
-  --part-text: #14264a;
+  --accent: #ff9222;
+  --accent-text: #14264a;
 }
 
 [data-theme="naruto"] {
   color-scheme: dark;
   --page: #13201a;
-  --surface: #1c2e25;
   --text: #f5efe0;
-  --muted: #b9c7b6;
   --line: #41594b;
   --link: #ffb066;
-  --banner: #22402f;
-  --banner-text: #f5efe0;
-  --button: #ff8f33;
-  --button-text: #1b1206;
-  --number: #ff8f33;
-  --number-text: #1b1206;
-  --sensor: #a9d18e;
-  --controller: #ffb066;
-  --actuator: #f1a08f;
-  --part-text: #1b1206;
+  --accent: #ff8f33;
+  --accent-text: #1b1206;
 }
-
-/* ---------- Basics ---------- */
 
 * { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 7rem; /* Keeps headings clear of the top menu */
-  -webkit-text-size-adjust: 100%;
-}
+/* Keep hidden sections hidden, whatever other styles are added later */
+[hidden] { display: none !important; }
 
 body {
-  margin: 0;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem 3rem;
   background: var(--page);
   color: var(--text);
-  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 1.0625rem/1.6 system-ui, sans-serif;
 }
 
-h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-h1, h2, h3, p, ul, ol, dl, figure { margin: 0; }
 a { color: var(--link); }
-main:focus { outline: none; }
+h1, h2 { line-height: 1.25; }
+h1:focus, h2:focus { outline: none; } /* Focused by script.js, not by the user */
+main { min-width: 0; max-width: 40rem; }
+main li + li { margin-top: .4rem; }
 
-:focus-visible {
-  outline: 3px solid var(--link);
-  outline-offset: 3px;
-}
-
-.wrap {
-  width: 100%;
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -6rem;
-  z-index: 20;
-  padding: .75rem 1rem;
-  background: var(--button);
-  color: var(--button-text);
-}
-.skip-link:focus { top: 1rem; }
-
-.button {
-  display: inline-block;
-  padding: .75rem 1.25rem;
-  border-radius: 6px;
-  background: var(--button);
-  color: var(--button-text);
-  font-weight: 700;
-  text-decoration: none;
-}
-.button:hover { text-decoration: underline; }
-
-/* ---------- Top menu ---------- */
-
-.top-menu {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--surface);
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .75rem 0;
   border-bottom: 1px solid var(--line);
 }
+.site-name { color: var(--text); font-weight: 700; text-decoration: none; }
 
-/* Phone layout: name and theme switch on one row, lesson links below */
-.top-menu-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 1rem;
-  max-width: 68rem;
-  margin: 0 auto;
-  padding: .5rem 1.25rem 0;
-}
-
-.site-name {
-  padding: .5rem 0;
-  color: var(--text);
-  font-weight: 800;
-  line-height: 1.2;
-  text-decoration: none;
-}
-
-.lesson-links {
-  grid-row: 2;
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-}
-
-.lesson-links a {
-  padding: .7rem 0 .55rem;
-  border-bottom: 3px solid transparent;
-  color: var(--text);
-  font-size: .9375rem;
-  line-height: 1.3;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.lesson-links a:hover { border-color: var(--line); }
-.lesson-links a[aria-current] { border-color: var(--number); font-weight: 700; }
-
-.theme-switch {
-  display: flex;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
+.theme-switch { display: flex; gap: .5rem; }
 .theme-switch button {
-  min-height: 2.5rem;
-  padding: 0 .7rem;
-  border: 0;
-  background: transparent;
+  min-height: 2.75rem;
+  padding: 0 .75rem;
+  border: 1px solid var(--line);
+  background: var(--page);
   color: var(--text);
   font: inherit;
-  font-size: .875rem;
   cursor: pointer;
 }
 .theme-switch button[aria-pressed="true"] {
-  background: var(--button);
-  color: var(--button-text);
+  background: var(--accent);
+  color: var(--accent-text);
   font-weight: 700;
 }
-.theme-switch button:focus-visible { outline-offset: -4px; }
 
-/* ---------- Welcome and recap ---------- */
+nav { margin-top: 1rem; }
+nav summary { padding: .5rem 0; font-weight: 700; cursor: pointer; }
+nav ol { margin: 0; padding-left: 1.75rem; }
+nav li a { display: block; padding: .4rem 0; }
+nav a[aria-current] { color: var(--text); font-weight: 700; text-decoration: none; }
 
-.welcome {
-  padding: 3rem 0;
-  background: var(--banner);
-  color: var(--banner-text);
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
 }
-.welcome h1 {
-  font-size: clamp(2.5rem, 9vw, 5rem);
-  font-weight: 800;
-  letter-spacing: -.03em;
-  line-height: 1;
-}
-.lead { max-width: 38rem; margin-top: 1.25rem; font-size: 1.2rem; line-height: 1.5; }
-.welcome h2 { margin-top: 2.25rem; font-size: 1.125rem; }
-.goals { max-width: 40rem; margin: .5rem 0 2rem; padding-left: 1.4rem; }
-.goals li { padding-left: .25rem; }
-.goals li + li { margin-top: .35rem; }
-.welcome :focus-visible { outline-color: var(--banner-text); }
+.pager a { padding: .75rem 0; }
+#next { margin-left: auto; text-align: right; }
 
-.wrap-up { padding: 3.5rem 0 4rem; background: var(--surface); border-top: 1px solid var(--line); }
-.wrap-up h2 { font-size: 1.875rem; }
-.wrap-up ul { max-width: 42rem; margin: 1rem 0 2rem; padding-left: 1.25rem; }
-.wrap-up li + li { margin-top: .6rem; }
-
-/* ---------- Lessons ---------- */
-
-.lesson { padding: 3.5rem 0; }
-.lesson + .lesson { border-top: 1px solid var(--line); }
-
-.lesson-head h2 { font-size: clamp(1.75rem, 6vw, 2.125rem); letter-spacing: -.015em; }
-.lesson-head p { margin-top: .75rem; color: var(--muted); }
-
-.lesson-number {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: .75rem;
-  border-radius: 50%;
-  background: var(--number);
-  color: var(--number-text);
-  font-size: 1.5rem;
-}
-
-.lesson-body { min-width: 0; margin-top: 1.75rem; }
-.lesson-body > p, .lesson-body > ul, .lesson-body > ol { max-width: 42rem; }
-.lesson-body > * + * { margin-top: 1rem; }
-.lesson-body > h3 { margin-top: 2.75rem; font-size: 1.375rem; }
-.lesson-body > ul, .lesson-body > ol { padding-left: 1.4rem; }
-.lesson-body > ul li + li, .lesson-body > ol li + li { margin-top: .4rem; }
-.lesson-body > figure { margin: 1.75rem 0; }
-
-figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
-
-.terms { border-top: 1px solid var(--line); }
-.terms div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
-.terms dt { font-weight: 700; }
-.terms dd { margin: 0; }
-
-/* ---------- Diagrams ---------- */
-
-.diagram { display: block; width: 100%; max-width: 35rem; height: auto; }
-.diagram-wide { max-width: 40rem; }
-.diagram text { fill: var(--text); font-size: 13px; }
-.diagram .d-label { font-weight: 700; }
-.diagram .d-name { font-size: 14px; font-weight: 700; }
-.diagram .line { fill: none; stroke: var(--text); stroke-width: 1.75; }
-.diagram .wave { fill: none; stroke: var(--link); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-.diagram .grid-line { stroke: var(--line); stroke-dasharray: 3 3; }
-.arrow-head { fill: var(--text); }
-.box-sensor rect { fill: var(--sensor); }
-.box-controller rect { fill: var(--controller); }
-.box-actuator rect { fill: var(--actuator); }
-.box-sensor text, .box-controller text, .box-actuator text { fill: var(--part-text); }
-
-/* The four layers, stacked from cloud (top) to device (bottom) */
-.layers { padding: 0; list-style: none; }
-.layers li {
-  position: relative;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-}
-.layers li + li { margin-top: 2.25rem; }
-.layers li + li::before {
-  content: "↕";
-  position: absolute;
-  top: -2.25rem;
-  left: 0;
-  right: 0;
-  color: var(--text);
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 2.25rem;
-  text-align: center;
-}
-.layers h3 { font-size: 1.1875rem; }
-.layers p { margin-top: .3rem; line-height: 1.5; }
-
-.parts { display: grid; gap: .75rem; margin: 1.5rem 0; }
-.part { padding: 1.1rem 1.25rem 1.25rem; border-radius: 6px; color: var(--part-text); }
-.part h3 { font-size: 1.1875rem; }
-.part p { margin-top: .5rem; line-height: 1.5; }
-.part-sensor { background: var(--sensor); }
-.part-controller { background: var(--controller); }
-.part-actuator { background: var(--actuator); }
-
-.signals { display: grid; gap: 1.75rem; margin-top: 1.5rem; }
-
-/* ---------- Tablet and up ---------- */
-
+/* Tablet and desktop: lesson list beside the lesson */
 @media (min-width: 48rem) {
-  html { scroll-padding-top: 4.5rem; }
-
-  .top-menu-inner { grid-template-columns: auto 1fr auto; column-gap: 2rem; padding-top: 0; }
-  .lesson-links { grid-row: auto; grid-column: auto; justify-content: flex-start; gap: 1.75rem; }
-  .lesson-links a { padding: 1.15rem 0 1rem; }
-
-  .welcome { padding: 5rem 0; }
-  .lesson { padding: 5rem 0; }
-
-  .terms div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; }
-  .parts { grid-template-columns: repeat(3, 1fr); }
-  .signals figure { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: center; }
-  .signals figcaption { margin: 0; }
-  .layers li { display: grid; grid-template-columns: 10rem 1fr; column-gap: 1rem; }
-  .layers h3 { grid-row: span 2; }
-  .layers p { margin: 0; }
-}
-
-/* ---------- Desktop: the lesson title stays beside its content ---------- */
-
-@media (min-width: 64rem) {
-  .lesson-grid { display: grid; grid-template-columns: 15rem 1fr; gap: 4rem; }
-  .lesson-head { position: sticky; top: 6.5rem; align-self: start; }
-  .lesson-body { margin-top: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  .layout { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem; }
 }

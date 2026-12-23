@@ -23,24 +23,59 @@ themeButtons.forEach((button) => {
 // index.html has already applied any saved theme; this updates the buttons to match.
 showTheme(document.documentElement.dataset.theme);
 
-// ---------- Highlight the current lesson in the menu ----------
+// ---------- Show one section at a time ----------
+// Each link points to a section's id, such as #sensors. When the end of the
+// address changes, we show the matching section. This also makes the browser's
+// Back button and bookmarks work.
 
-const lessonLinks = document.querySelectorAll(".lesson-links a");
+const sections = [...document.querySelectorAll("main section")];
+const lessonLinks = document.querySelectorAll("nav a");
+const lessonList = document.querySelector("nav details");
+const previousLink = document.querySelector("#previous");
+const nextLink = document.querySelector("#next");
+const smallScreen = window.matchMedia("(max-width: 47.99rem)");
+const siteTitle = document.title;
 
-const lessonWatcher = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      const link = document.querySelector(`.lesson-links a[href="#${entry.target.id}"]`);
-      if (entry.isIntersecting) {
-        link.setAttribute("aria-current", "true");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  },
-  // Only watch a thin line about a third of the way down the screen,
-  // so at most one lesson is current at a time.
-  { rootMargin: "-33% 0px -66% 0px" }
-);
+const headingOf = (section) => section.querySelector("h1, h2");
 
-document.querySelectorAll(".lesson").forEach((lesson) => lessonWatcher.observe(lesson));
+function setPagerLink(link, label, section) {
+  link.hidden = !section;
+  if (section) {
+    link.href = `#${section.id}`;
+    link.textContent = `${label}: ${headingOf(section).textContent}`;
+  }
+}
+
+function showSection() {
+  // An empty or unknown address shows the first section.
+  const wanted = sections.findIndex((section) => `#${section.id}` === location.hash);
+  const index = Math.max(wanted, 0);
+  const current = sections[index];
+
+  sections.forEach((section) => { section.hidden = section !== current; });
+
+  lessonLinks.forEach((link) => {
+    if (link.hash === `#${current.id}`) {
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  setPagerLink(previousLink, "Previous", sections[index - 1]);
+  setPagerLink(nextLink, "Next", sections[index + 1]);
+  document.title = index === 0 ? siteTitle : `${headingOf(current).textContent} | ${siteTitle}`;
+
+  // On phones, fold the lesson list away so the lesson is visible.
+  if (smallScreen.matches) lessonList.open = false;
+}
+
+window.addEventListener("hashchange", () => {
+  showSection();
+  window.scrollTo(0, 0);
+  // Move focus to the new heading so screen readers announce it.
+  headingOf(sections.find((section) => !section.hidden)).focus({ preventScroll: true });
+});
+
+document.querySelector(".pager").hidden = false;
+showSection();
